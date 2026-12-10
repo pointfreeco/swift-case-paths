@@ -117,7 +117,7 @@ struct CasePathsTests {
     @Test func `modify failure`() {
       guard ProcessInfo.processInfo.environment["CI"] == nil else { return }
       var foo = Foo.bar(.int(21))
-      withKnownIssue {
+      #expect(throws: (any Error).self) {
         try foo.modify(\.baz.string) { $0.append("!") }
       }
       #expect(foo == .bar(.int(21)))
