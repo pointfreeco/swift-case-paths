@@ -244,6 +244,46 @@ struct CasePathsTests {
     #expect(!Optional(Foo.fizzBuzz).is(\.blob))
     #expect(!Optional(Foo.fizzBuzz).is(\.foo))
   }
+
+  @Test func `labeled tuples`() {
+    func embed<Root: CasePathable, Path: CasePath>(
+      _ keyPath: CaseKeyPath<Root, Path>,
+      _ value: Path._UnlabeledValue
+    ) -> Root {
+      Root.allCasePaths[keyPath: keyPath]._embed(value)
+    }
+    func extract<Root: CasePathable, Path: CasePath>(
+      _ keyPath: CaseKeyPath<Root, Path>,
+      from root: Root
+    ) -> Path._UnlabeledValue? {
+      Root.allCasePaths[keyPath: keyPath]._extract(from: root)
+    }
+
+    #expect(embed(\Shape.Cases.point, (1, 2)) == .point(x: 1, y: 2))
+    #expect(embed(\Shape.Cases.mixed, (1, "one")) == .mixed(1, name: "one"))
+    #expect(embed(\Shape.Cases.unlabeled, (5, 6)) == .unlabeled(5, 6))
+    #expect(embed(\Canvas.Cases.shape.point, (3, 4)) == .shape(.point(x: 3, y: 4)))
+
+    let point: (Int, Int)? = extract(\Shape.Cases.point, from: .point(x: 1, y: 2))
+    #expect(point.map { $0 == (1, 2) } == true)
+    let mixed: (Int, String)? = extract(\Shape.Cases.mixed, from: .mixed(1, name: "one"))
+    #expect(mixed.map { $0 == (1, "one") } == true)
+    #expect(extract(\Shape.Cases.point, from: .mixed(1, name: "one")) == nil)
+    let nested: (Int, Int)? = extract(\Canvas.Cases.shape.point, from: .shape(.point(x: 3, y: 4)))
+    #expect(nested.map { $0 == (3, 4) } == true)
+  }
+}
+
+@CasePathable
+enum Shape: Equatable {
+  case point(x: Int, y: Int)
+  case mixed(Int, name: String)
+  case unlabeled(Int, Int)
+}
+
+@CasePathable
+enum Canvas: Equatable {
+  case shape(Shape)
 }
 
 @CasePathable
