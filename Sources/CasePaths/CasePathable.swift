@@ -487,20 +487,21 @@ extension CasePathable {
   ///   - filePath: The filePath where the modify occurs.
   ///   - line: The line where the modify occurs.
   ///   - column: The column where the modify occurs.
-  public mutating func modify<Path>(
+  public mutating func modify<Path, R>(
     _ keyPath: CaseKeyPath<Self, Path>,
-    yield: (inout Path.Value) -> Void,
+    yield: (inout Path.Value) -> R,
     fileID: StaticString = #fileID,
     filePath: StaticString = #filePath,
     line: UInt = #line,
     column: UInt = #column
-  ) throws {
+  ) throws -> R {
     let path = Self.allCasePaths[keyPath: keyPath]
     guard var value = path.extract(from: self) else {
       throw InvalidCase()
     }
-    yield(&value)
+    let result = yield(&value)
     self = path.embed(value)
+    return result
   }
 }
 

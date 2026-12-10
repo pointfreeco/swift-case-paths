@@ -78,20 +78,21 @@ extension Optional where Wrapped: CasePathable {
   }
 
   @_disfavoredOverload
-  public mutating func modify<Path>(
+  public mutating func modify<Path, R>(
     _ keyPath: CaseKeyPath<Wrapped, Path>,
-    yield: (inout Path.Value) -> Void,
+    yield: (inout Path.Value) -> R,
     fileID: StaticString = #fileID,
     filePath: StaticString = #filePath,
     line: UInt = #line,
     column: UInt = #column
-  ) throws {
+  ) throws -> R {
     let path = Wrapped.allCasePaths[keyPath: keyPath]
     guard case .some(let wrapped) = self, var value = path.extract(from: wrapped)
     else {
       throw InvalidCase()
     }
-    yield(&value)
+    let result = yield(&value)
     self = .some(path.embed(value))
+    return result
   }
 }
