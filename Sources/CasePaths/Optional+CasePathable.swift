@@ -80,7 +80,7 @@ extension Optional where Wrapped: CasePathable {
   @_disfavoredOverload
   public mutating func modify<Path, R>(
     _ keyPath: CaseKeyPath<Wrapped, Path>,
-    yield: (inout Path.Value) throws -> R,
+    _ body: (inout Path.Value) throws -> R,
     fileID: StaticString = #fileID,
     filePath: StaticString = #filePath,
     line: UInt = #line,
@@ -91,7 +91,7 @@ extension Optional where Wrapped: CasePathable {
     else {
       throw InvalidCase(value: self, keyPath: keyPath)
     }
-    let result = try yield(&value)
+    let result = try body(&value)
     self = .some(path.embed(value))
     return result
   }
