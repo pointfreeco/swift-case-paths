@@ -10,7 +10,7 @@
 
 - ``subscript(case:)-3yqx3``
 - ``subscript(case:)-2t4f8``
-- ``modify(_:yield:fileID:filePath:line:column:)``
+- ``modify(_:_:fileID:filePath:line:column:)``
 
 ### Case properties
 
