@@ -86,23 +86,53 @@ extension Optional where Wrapped: CasePathable {
     self?[case: keyPath] != nil
   }
 
-  @_disfavoredOverload
-  @_documentation(visibility: internal)
-  public mutating func modify<Value>(
-    _ keyPath: CaseKeyPath<Wrapped, Value>,
-    yield: (inout Value) -> Void,
-    fileID: StaticString = #fileID,
-    filePath: StaticString = #filePath,
-    line: UInt = #line,
-    column: UInt = #column
-  ) {
-    modify(
-      (\Cases.some).appending(path: keyPath),
-      yield: yield,
-      fileID: fileID,
-      filePath: filePath,
-      line: line,
-      column: column
-    )
-  }
+  #if ThrowingModify
+    @_disfavoredOverload
+    @_documentation(visibility: internal)
+    public mutating func modify<Value, R>(
+      _ keyPath: CaseKeyPath<Wrapped, Value>,
+      yield: (inout Value) throws -> R,
+      fileID: StaticString = #fileID,
+      filePath: StaticString = #filePath,
+      line: UInt = #line,
+      column: UInt = #column
+    ) throws -> R {
+      try modify(
+        (\Cases.some).appending(path: keyPath),
+        yield: yield,
+        fileID: fileID,
+        filePath: filePath,
+        line: line,
+        column: column
+      )
+    }
+  #else
+    @_disfavoredOverload
+    @_documentation(visibility: internal)
+    #if CasePaths2Deprecations
+      @available(*, deprecated, message: "'modify' will throw an error when the case does not match in CasePaths 2.0; enable the 'ThrowingModify' package trait to migrate")
+    #else
+      @available(iOS, deprecated: 9999, message: "'modify' will throw an error when the case does not match in CasePaths 2.0; enable the 'ThrowingModify' package trait to migrate")
+      @available(macOS, deprecated: 9999, message: "'modify' will throw an error when the case does not match in CasePaths 2.0; enable the 'ThrowingModify' package trait to migrate")
+      @available(tvOS, deprecated: 9999, message: "'modify' will throw an error when the case does not match in CasePaths 2.0; enable the 'ThrowingModify' package trait to migrate")
+      @available(watchOS, deprecated: 9999, message: "'modify' will throw an error when the case does not match in CasePaths 2.0; enable the 'ThrowingModify' package trait to migrate")
+    #endif
+    public mutating func modify<Value>(
+      _ keyPath: CaseKeyPath<Wrapped, Value>,
+      yield: (inout Value) -> Void,
+      fileID: StaticString = #fileID,
+      filePath: StaticString = #filePath,
+      line: UInt = #line,
+      column: UInt = #column
+    ) {
+      modify(
+        (\Cases.some).appending(path: keyPath),
+        yield: yield,
+        fileID: fileID,
+        filePath: filePath,
+        line: line,
+        column: column
+      )
+    }
+  #endif
 }
