@@ -22,6 +22,21 @@ let package = Package(
       targets: ["CasePathsMacrosSupport"]
     ),
   ],
+  traits: [
+    .trait(
+      name: "CasePaths2Deprecations",
+      description: """
+        Hard-deprecates APIs that will be changed or removed in CasePaths 2.0.
+        """
+    ),
+    .trait(
+      name: "ThrowingModify",
+      description: """
+        Makes 'CasePathable.modify' throw an error when the case does not match, which will be the \
+        default behavior in CasePaths 2.0.
+        """
+    ),
+  ],
   dependencies: [
     .package(url: "https://github.com/swiftlang/swift-syntax", "509.0.0"..<"605.0.0"),
   ],
@@ -71,6 +86,10 @@ let package = Package(
   ],
   swiftLanguageModes: [.v6]
 )
+
+if ProcessInfo.processInfo.environment["SPI_BUILD"] != nil {
+  package.traits.insert(.default(enabledTraits: ["ThrowingModify"]))
+}
 
 #if !os(Windows)
   // Add the documentation compiler plugin if possible

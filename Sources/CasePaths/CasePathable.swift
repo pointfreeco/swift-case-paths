@@ -489,7 +489,7 @@ extension CasePathable {
   ///   - column: The column where the modify occurs.
   public mutating func modify<Path, R>(
     _ keyPath: CaseKeyPath<Self, Path>,
-    yield: (inout Path.Value) -> R,
+    yield: (inout Path.Value) throws -> R,
     fileID: StaticString = #fileID,
     filePath: StaticString = #filePath,
     line: UInt = #line,
@@ -497,9 +497,9 @@ extension CasePathable {
   ) throws -> R {
     let path = Self.allCasePaths[keyPath: keyPath]
     guard var value = path.extract(from: self) else {
-      throw InvalidCase()
+      throw InvalidCase(value: self, keyPath: keyPath)
     }
-    let result = yield(&value)
+    let result = try yield(&value)
     self = path.embed(value)
     return result
   }
@@ -514,4 +514,7 @@ extension AnyCasePath where Root: CasePathable {
   }
 }
 
-struct InvalidCase: Error {}
+struct InvalidCase: Error, @unchecked Sendable {
+  let value: Any
+  let keyPath: AnyKeyPath
+}
