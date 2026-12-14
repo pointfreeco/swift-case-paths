@@ -14,4 +14,5 @@ these guides contain tips to do so.
 
 ## Topics
 
+- <doc:PreparingFor2.0>
 - <doc:MigratingTo1.1>

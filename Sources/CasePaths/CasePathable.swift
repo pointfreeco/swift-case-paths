@@ -472,58 +472,84 @@ extension CasePathable {
     self[case: keyPath] != nil
   }
 
-  /// Unwraps and yields a mutable associated value to a closure.
-  ///
-  /// > Warning: If the enum's case does not match the given case key path, the mutation will not be
-  /// > applied, and a runtime warning will be logged. To suppress these warnings, limit calls to
-  /// > `modify` to instances in which you have already checked the enum case. For example:
-  /// >
-  /// > ```swift
-  /// > switch e {
-  /// > case .someCase:
-  /// >   e.modify(\.someCase) { int in
-  /// >     int += 1
-  /// >   }
-  /// > case .anotherCase:
-  /// >   e.modify(\.anotherCase) { string in
-  /// >     string.append("!")
-  /// >   }
-  /// > }
-  /// > ```
-  ///
-  /// - Parameters:
-  ///   - keyPath: A case key path to an associated value.
-  ///   - yield: A closure given mutable access to that associated value.
-  ///   - fileID: The fileID where the modify occurs.
-  ///   - filePath: The filePath where the modify occurs.
-  ///   - line: The line where the modify occurs.
-  ///   - column: The column where the modify occurs.
-  public mutating func modify<Value>(
-    _ keyPath: CaseKeyPath<Self, Value>,
-    yield: (inout Value) -> Void,
-    fileID: StaticString = #fileID,
-    filePath: StaticString = #filePath,
-    line: UInt = #line,
-    column: UInt = #column
-  ) {
-    let `case` = Case(keyPath)
-    guard var value = `case`._extract(from: self) else {
-      reportIssue(
-        """
-        Can't modify '\(String(describing: self))' via 'CaseKeyPath<\(Self.self), \(Value.self)>' \
-        (aka '\(String(reflecting: keyPath))')
-        """,
-        fileID: fileID,
-        filePath: filePath,
-        line: line,
-        column: column
-      )
-      return
+  #if ThrowingModify
+    /// Unwraps and yields a mutable associated value to a closure.
+    ///
+    /// ```swift
+    /// var result = Result<Int, any Error>.success(1)
+    /// try result.modify(\.success) { $0 += 1 }
+    /// result  // .success(2)
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - keyPath: A case key path to an associated value.
+    ///   - yield: A closure given mutable access to that associated value.
+    ///   - fileID: The fileID where the modify occurs.
+    ///   - filePath: The filePath where the modify occurs.
+    ///   - line: The line where the modify occurs.
+    ///   - column: The column where the modify occurs.
+    /// - Returns: The value returned from `yield`.
+    /// - Throws: An error if the enum's case does not match the given case key path, or any error
+    ///   thrown by `yield`.
+    public mutating func modify<Value, R>(
+      _ keyPath: CaseKeyPath<Self, Value>,
+      yield: (inout Value) throws -> R,
+      fileID: StaticString = #fileID,
+      filePath: StaticString = #filePath,
+      line: UInt = #line,
+      column: UInt = #column
+    ) throws -> R {
+      let `case` = Case(keyPath)
+      guard var value = `case`._extract(from: self) else {
+        throw InvalidCase(value: self, keyPath: keyPath)
+      }
+      let result = try yield(&value)
+      self = `case`._embed(value) as! Self
+      return result
     }
-    yield(&value)
-    self = `case`._embed(value) as! Self
-  }
+  #else
+    #if CasePaths2Deprecations
+      @available(*, deprecated, message: "'modify' will throw an error when the case does not match in CasePaths 2.0; enable the 'ThrowingModify' package trait to migrate")
+    #else
+      @available(iOS, deprecated: 9999, message: "'modify' will throw an error when the case does not match in CasePaths 2.0; enable the 'ThrowingModify' package trait to migrate")
+      @available(macOS, deprecated: 9999, message: "'modify' will throw an error when the case does not match in CasePaths 2.0; enable the 'ThrowingModify' package trait to migrate")
+      @available(tvOS, deprecated: 9999, message: "'modify' will throw an error when the case does not match in CasePaths 2.0; enable the 'ThrowingModify' package trait to migrate")
+      @available(watchOS, deprecated: 9999, message: "'modify' will throw an error when the case does not match in CasePaths 2.0; enable the 'ThrowingModify' package trait to migrate")
+    #endif
+    public mutating func modify<Value>(
+      _ keyPath: CaseKeyPath<Self, Value>,
+      yield: (inout Value) -> Void,
+      fileID: StaticString = #fileID,
+      filePath: StaticString = #filePath,
+      line: UInt = #line,
+      column: UInt = #column
+    ) {
+      let `case` = Case(keyPath)
+      guard var value = `case`._extract(from: self) else {
+        reportIssue(
+          """
+          Can't modify '\(String(describing: self))' via 'CaseKeyPath<\(Self.self), \(Value.self)>' \
+          (aka '\(String(reflecting: keyPath))')
+          """,
+          fileID: fileID,
+          filePath: filePath,
+          line: line,
+          column: column
+        )
+        return
+      }
+      yield(&value)
+      self = `case`._embed(value) as! Self
+    }
+  #endif
 }
+
+#if ThrowingModify
+  struct InvalidCase<Root, Value>: Error, @unchecked Sendable {
+    let value: Root
+    let keyPath: CaseKeyPath<Root, Value>
+  }
+#endif
 
 extension CasePathable where AllCasePaths: CasePathReflectable<Self> {
   public var `case`: PartialCaseKeyPath<Self> {
