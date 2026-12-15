@@ -10,7 +10,7 @@
 
 - ``subscript(case:)->Value?``
 - ``subscript(case:)->Value``
-- ``modify(_:yield:fileID:filePath:line:column:)``
+- ``modify(_:_:fileID:filePath:line:column:)``
 
 ### Case properties
 

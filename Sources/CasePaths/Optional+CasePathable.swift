@@ -99,7 +99,7 @@ extension Optional where Wrapped: CasePathable {
     @_documentation(visibility: internal)
     public mutating func modify<Value, R>(
       _ keyPath: CaseKeyPath<Wrapped, Value>,
-      yield: (inout Value) throws -> R,
+      _ body: (inout Value) throws -> R,
       fileID: StaticString = #fileID,
       filePath: StaticString = #filePath,
       line: UInt = #line,
@@ -107,7 +107,7 @@ extension Optional where Wrapped: CasePathable {
     ) throws -> R {
       try modify(
         (\Cases.some).appending(path: keyPath),
-        yield: yield,
+        body,
         fileID: fileID,
         filePath: filePath,
         line: line,

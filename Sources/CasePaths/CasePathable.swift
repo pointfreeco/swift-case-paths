@@ -483,17 +483,17 @@ extension CasePathable {
     ///
     /// - Parameters:
     ///   - keyPath: A case key path to an associated value.
-    ///   - yield: A closure given mutable access to that associated value.
+    ///   - body: A closure given mutable access to that associated value.
     ///   - fileID: The fileID where the modify occurs.
     ///   - filePath: The filePath where the modify occurs.
     ///   - line: The line where the modify occurs.
     ///   - column: The column where the modify occurs.
-    /// - Returns: The value returned from `yield`.
+    /// - Returns: The value returned from `body`.
     /// - Throws: An error if the enum's case does not match the given case key path, or any error
-    ///   thrown by `yield`.
+    ///   thrown by `body`.
     public mutating func modify<Value, R>(
       _ keyPath: CaseKeyPath<Self, Value>,
-      yield: (inout Value) throws -> R,
+      _ body: (inout Value) throws -> R,
       fileID: StaticString = #fileID,
       filePath: StaticString = #filePath,
       line: UInt = #line,
@@ -503,7 +503,7 @@ extension CasePathable {
       guard var value = `case`._extract(from: self) else {
         throw InvalidCase(value: self, keyPath: keyPath)
       }
-      let result = try yield(&value)
+      let result = try body(&value)
       self = `case`._embed(value) as! Self
       return result
     }

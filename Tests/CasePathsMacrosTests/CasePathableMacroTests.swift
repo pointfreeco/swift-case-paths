@@ -97,6 +97,10 @@
               allCasePaths.append(\.fizzier)
               return allCasePaths
             }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
+            }
           }
 
           public nonisolated static var allCasePaths: AllCasePaths {
@@ -145,6 +149,10 @@
                 public static var _allCaseKeyPaths: [CasePaths.PartialCaseKeyPath<EnumWithNoCases>] {
                     let allCasePaths: [CasePaths.PartialCaseKeyPath<EnumWithNoCases>] = []
                     return allCasePaths
+                }
+                @available(*, deprecated, message: "Iterate over 'Array(EnumWithNoCases.allCasePaths)' instead")
+                public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<EnumWithNoCases>]> {
+                    Self._allCaseKeyPaths.makeIterator()
                 }
             }
 
@@ -196,6 +204,10 @@
               var allCasePaths: [CasePaths.PartialCaseKeyPath<Foo>] = []
               allCasePaths.append(\.bar)
               return allCasePaths
+            }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
             }
           }
 
@@ -263,6 +275,10 @@
               allCasePaths.append(\.baz)
               return allCasePaths
             }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
+            }
           }
 
           public nonisolated static var allCasePaths: AllCasePaths {
@@ -320,6 +336,10 @@
               allCasePaths.append(\.bar)
               return allCasePaths
             }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
+            }
           }
 
           public nonisolated static var allCasePaths: AllCasePaths {
@@ -371,6 +391,10 @@
               allCasePaths.append(\.bar)
               return allCasePaths
             }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
+            }
           }
 
           public nonisolated static var allCasePaths: AllCasePaths {
@@ -421,6 +445,10 @@
               var allCasePaths: [CasePaths.PartialCaseKeyPath<Foo>] = []
               allCasePaths.append(\.bar)
               return allCasePaths
+            }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
             }
           }
 
@@ -499,6 +527,10 @@
                     let allCasePaths: [CasePaths.PartialCaseKeyPath<Foo>] = []
                     return allCasePaths
                 }
+                @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+                public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+                    Self._allCaseKeyPaths.makeIterator()
+                }
             }
 
             public nonisolated static var allCasePaths: AllCasePaths {
@@ -533,6 +565,10 @@
                 public static var _allCaseKeyPaths: [CasePaths.PartialCaseKeyPath<Foo>] {
                     let allCasePaths: [CasePaths.PartialCaseKeyPath<Foo>] = []
                     return allCasePaths
+                }
+                @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+                public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+                    Self._allCaseKeyPaths.makeIterator()
                 }
             }
 
@@ -584,6 +620,10 @@
               var allCasePaths: [CasePaths.PartialCaseKeyPath<Foo>] = []
               allCasePaths.append(\.bar)
               return allCasePaths
+            }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
             }
           }
 
@@ -639,6 +679,10 @@
               allCasePaths.append(\.bar)
               return allCasePaths
             }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
+            }
           }
 
           public nonisolated static var allCasePaths: AllCasePaths {
@@ -692,6 +736,10 @@
               var allCasePaths: [CasePaths.PartialCaseKeyPath<Foo>] = []
               allCasePaths.append(\.bar)
               return allCasePaths
+            }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
             }
           }
 
@@ -899,6 +947,10 @@
               #endif
               return allCasePaths
             }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
+            }
           }
 
           public nonisolated static var allCasePaths: AllCasePaths {
@@ -986,6 +1038,10 @@
               var allCasePaths: [CasePaths.PartialCaseKeyPath<Foo>] = []
               allCasePaths.append(\.bar)
               return allCasePaths
+            }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
             }
           }
 
@@ -1128,6 +1184,10 @@
               allCasePaths.append(\.buzz)
               return allCasePaths
             }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
+            }
           }
 
           public nonisolated static var allCasePaths: AllCasePaths {
@@ -1199,6 +1259,10 @@
               var allCasePaths: [CasePaths.PartialCaseKeyPath<Foo>] = []
               allCasePaths.append(\.bar)
               return allCasePaths
+            }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
             }
           }
 
@@ -1317,6 +1381,10 @@
               allCasePaths.append(\.fizziest)
               return allCasePaths
             }
+            @available(*, deprecated, message: "Iterate over 'Array(Foo.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Foo>]> {
+              Self._allCaseKeyPaths.makeIterator()
+            }
           }
 
           public nonisolated static var allCasePaths: AllCasePaths {
@@ -1383,6 +1451,10 @@
               allCasePaths.append(\.element)
               return allCasePaths
             }
+            @available(*, deprecated, message: "Iterate over 'Array(Action.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Action>]> {
+              Self._allCaseKeyPaths.makeIterator()
+            }
           }
 
           public nonisolated static var allCasePaths: AllCasePaths {
@@ -1442,6 +1514,10 @@
                 allCasePaths.append(\.element)
                 return allCasePaths
               }
+              @available(*, deprecated, message: "Iterate over 'Array(Action.allCasePaths)' instead")
+              public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Action>]> {
+                Self._allCaseKeyPaths.makeIterator()
+              }
             }
 
             public nonisolated static var allCasePaths: AllCasePaths {
@@ -1498,6 +1574,10 @@
               var allCasePaths: [CasePaths.PartialCaseKeyPath<Action>] = []
               allCasePaths.append(\.element)
               return allCasePaths
+            }
+            @available(*, deprecated, message: "Iterate over 'Array(Action.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Action>]> {
+              Self._allCaseKeyPaths.makeIterator()
             }
           }
 
@@ -1582,6 +1662,10 @@
               allCasePaths.append(\.secondElement)
               allCasePaths.append(\.thirdElement)
               return allCasePaths
+            }
+            @available(*, deprecated, message: "Iterate over 'Array(Action.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Action>]> {
+              Self._allCaseKeyPaths.makeIterator()
             }
           }
 
@@ -1696,6 +1780,10 @@
               allCasePaths.append(\.singleParam)
               allCasePaths.append(\.multipleWithLabels)
               return allCasePaths
+            }
+            @available(*, deprecated, message: "Iterate over 'Array(Action.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Action>]> {
+              Self._allCaseKeyPaths.makeIterator()
             }
           }
 
