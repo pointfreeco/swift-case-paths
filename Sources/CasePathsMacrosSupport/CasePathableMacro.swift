@@ -154,6 +154,11 @@ extension CasePathableMacro: MemberMacro {
       \(raw: allCases.map { "\n\($0.description)" }.joined())
       return allCasePaths
       }
+      @available(*, deprecated, message: "Iterate over 'Array(\(enumName).allCasePaths)' instead")
+      public func makeIterator() -> \
+      Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<\(enumName)>]> {
+      Self._allCaseKeyPaths.makeIterator()
+      }
       }
       """,
       """
