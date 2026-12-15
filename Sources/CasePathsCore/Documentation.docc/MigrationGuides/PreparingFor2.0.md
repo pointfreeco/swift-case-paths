@@ -40,7 +40,7 @@ help you find code that needs to be updated.
 
 ## ThrowingModify
 
-In 2.0, ``CasePathable/modify(_:yield:fileID:filePath:line:column:)`` will throw an error when the enum's case does not match
+In 2.0, ``CasePathable/modify(_:_:fileID:filePath:line:column:)`` will throw an error when the enum's case does not match
 the given case key path, rather than reporting an issue and leaving the value unchanged. Enable the
 `ThrowingModify` trait to adopt this behavior today:
 
