@@ -16,29 +16,27 @@ public struct CasePathableMacro {
     for node: AttributeSyntax,
     attachedTo declaration: some DeclGroupSyntax
   ) -> Bool {
+    func macroName(of type: TypeSyntax) -> String? {
+      type.as(IdentifierTypeSyntax.self)?.name.text
+        ?? type.as(MemberTypeSyntax.self)?.name.text
+    }
     func isCasePathable(_ type: TypeSyntax) -> Bool {
-      type.as(IdentifierTypeSyntax.self)?.name.text == "CasePathable"
-        || type.as(MemberTypeSyntax.self)?.name.text == "CasePathable"
+      macroName(of: type) == "CasePathable"
     }
     guard !isCasePathable(node.attributeName)
     else { return true }
 
     let hasCasePathableApplied = declaration.attributes.contains {
-      $0.as(AttributeSyntax.self)?.attributeName.as(IdentifierTypeSyntax.self)?.name.text
-        == "CasePathable"
+      $0.as(AttributeSyntax.self).map { isCasePathable($0.attributeName) } ?? false
     }
-    let firstCasePathableExpandableMacroIndex = casePathableExpandingMacroNames.compactMap {
-      macroName in
-      declaration.attributes.firstIndex {
-        $0.as(AttributeSyntax.self)?.attributeName.as(IdentifierTypeSyntax.self)?.name.text
-          == macroName
-      }
+    let firstCasePathableExpandableMacroIndex = declaration.attributes.firstIndex {
+      $0.as(AttributeSyntax.self)
+        .flatMap { macroName(of: $0.attributeName) }
+        .map(casePathableExpandingMacroNames.contains) ?? false
     }
-    .sorted()
-    .first
     let nodeIndex = declaration.attributes.firstIndex {
-      $0.as(AttributeSyntax.self)?.attributeName.as(IdentifierTypeSyntax.self)?.name.text == node
-        .attributeName.as(IdentifierTypeSyntax.self)?.name.text ?? ""
+      $0.as(AttributeSyntax.self)?.attributeName.trimmedDescription
+        == node.attributeName.trimmedDescription
     }
 
     return !hasCasePathableApplied

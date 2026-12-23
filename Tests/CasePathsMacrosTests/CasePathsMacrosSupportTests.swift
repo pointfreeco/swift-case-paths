@@ -423,6 +423,145 @@
         """#
       }
     }
+
+    @Test func `qualified '@CasePaths.CasePathable' prevents duplicate expansion`() throws {
+      let decl: DeclSyntax = """
+        @CaseBindable @CasePaths.CasePathable enum Foo {
+          case bar
+          case baz(Int)
+        }
+        """
+      let enumDecl = try #require(decl.as(EnumDeclSyntax.self))
+      let attributes = enumDecl.attributes.compactMap { $0.as(AttributeSyntax.self) }
+      #expect(attributes.count == 2)
+      let caseBindable = attributes[0]
+      let casePathable = attributes[1]
+      let context = BasicMacroExpansionContext()
+
+      let caseBindableMembers = try CasePathableMacro.expansion(
+        of: caseBindable,
+        providingMembersOf: enumDecl,
+        in: context
+      )
+      let caseBindableExtensions = try CasePathableMacro.expansion(
+        of: caseBindable,
+        attachedTo: enumDecl,
+        providingExtensionsOf: TypeSyntax("Foo"),
+        conformingTo: [TypeSyntax("CasePathable"), TypeSyntax("CasePathIterable")],
+        in: context
+      )
+      let casePathableMembers = try CasePathableMacro.expansion(
+        of: casePathable,
+        providingMembersOf: enumDecl,
+        in: context
+      )
+      let casePathableExtensions = try CasePathableMacro.expansion(
+        of: casePathable,
+        attachedTo: enumDecl,
+        providingExtensionsOf: TypeSyntax("Foo"),
+        conformingTo: [TypeSyntax("CasePathable"), TypeSyntax("CasePathIterable")],
+        in: context
+      )
+
+      #expect(caseBindableMembers.isEmpty)
+      #expect(caseBindableExtensions.isEmpty)
+      #expect(!casePathableMembers.isEmpty)
+      #expect(casePathableExtensions.count == 1)
+    }
+
+    @Test func `multiple qualified macros that expand @CasePathable without @CasePathable`() throws
+    {
+      let decl: DeclSyntax = """
+        @ModuleA.CaseBindable
+        @ModuleB.Selection
+        enum Foo {
+          case bar
+          case baz(Int)
+        }
+        """
+      let enumDecl = try #require(decl.as(EnumDeclSyntax.self))
+      let attributes = enumDecl.attributes.compactMap { $0.as(AttributeSyntax.self) }
+      #expect(attributes.count == 2)
+      let first = attributes[0]
+      let second = attributes[1]
+      let context = BasicMacroExpansionContext()
+
+      let firstMembers = try CasePathableMacro.expansion(
+        of: first,
+        providingMembersOf: enumDecl,
+        in: context
+      )
+      let firstExtensions = try CasePathableMacro.expansion(
+        of: first,
+        attachedTo: enumDecl,
+        providingExtensionsOf: TypeSyntax("Foo"),
+        conformingTo: [TypeSyntax("CasePathable"), TypeSyntax("CasePathIterable")],
+        in: context
+      )
+      let secondMembers = try CasePathableMacro.expansion(
+        of: second,
+        providingMembersOf: enumDecl,
+        in: context
+      )
+      let secondExtensions = try CasePathableMacro.expansion(
+        of: second,
+        attachedTo: enumDecl,
+        providingExtensionsOf: TypeSyntax("Foo"),
+        conformingTo: [TypeSyntax("CasePathable"), TypeSyntax("CasePathIterable")],
+        in: context
+      )
+
+      #expect(!firstMembers.isEmpty)
+      #expect(firstExtensions.count == 1)
+      #expect(secondMembers.isEmpty)
+      #expect(secondExtensions.isEmpty)
+    }
+
+    @Test func `multiple qualified macros with the same base name without @CasePathable`() throws {
+      let decl: DeclSyntax = """
+        @ModuleA.CaseBindable
+        @ModuleB.CaseBindable
+        enum Foo {
+          case bar
+        }
+        """
+      let enumDecl = try #require(decl.as(EnumDeclSyntax.self))
+      let attributes = enumDecl.attributes.compactMap { $0.as(AttributeSyntax.self) }
+      #expect(attributes.count == 2)
+      let first = attributes[0]
+      let second = attributes[1]
+      let context = BasicMacroExpansionContext()
+
+      let firstMembers = try CasePathableMacro.expansion(
+        of: first,
+        providingMembersOf: enumDecl,
+        in: context
+      )
+      let firstExtensions = try CasePathableMacro.expansion(
+        of: first,
+        attachedTo: enumDecl,
+        providingExtensionsOf: TypeSyntax("Foo"),
+        conformingTo: [TypeSyntax("CasePathable"), TypeSyntax("CasePathIterable")],
+        in: context
+      )
+      let secondMembers = try CasePathableMacro.expansion(
+        of: second,
+        providingMembersOf: enumDecl,
+        in: context
+      )
+      let secondExtensions = try CasePathableMacro.expansion(
+        of: second,
+        attachedTo: enumDecl,
+        providingExtensionsOf: TypeSyntax("Foo"),
+        conformingTo: [TypeSyntax("CasePathable"), TypeSyntax("CasePathIterable")],
+        in: context
+      )
+
+      #expect(!firstMembers.isEmpty)
+      #expect(firstExtensions.count == 1)
+      #expect(secondMembers.isEmpty)
+      #expect(secondExtensions.isEmpty)
+    }
   }
 
   private enum SelectionMacro: ExtensionMacro, MemberMacro {
