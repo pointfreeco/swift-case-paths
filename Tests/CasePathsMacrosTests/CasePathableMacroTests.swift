@@ -1318,6 +1318,112 @@
       }
     }
 
+    func testRootGeneric() {
+      assertMacro {
+        """
+        @CasePathable enum Action<Root> {
+          case root(Root)
+        }
+        """
+      } expansion: {
+        #"""
+        enum Action<Root> {
+          case root(Root)
+
+          public struct AllCasePaths: CasePaths.CasePathReflectable, Swift.Sendable, Swift.Sequence {
+            public static func _case(for root: Action) -> CasePaths.PartialCaseKeyPath<Action> {
+              if case .root = root {
+                return \.root
+              }
+              return \.never
+            }
+            public var root: CasePaths.AnyCasePath<Action, _$Root> {
+              ._$embed(Action.root) {
+                guard case let .root(v0) = $0 else {
+                  return nil
+                }
+                return v0
+              }
+            }
+            public static var _allCaseKeyPaths: [CasePaths.PartialCaseKeyPath<Action>] {
+              var allCasePaths: [CasePaths.PartialCaseKeyPath<Action>] = []
+              allCasePaths.append(\.root)
+              return allCasePaths
+            }
+            @available(*, deprecated, message: "Iterate over 'Array(Action.allCasePaths)' instead")
+            public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Action>]> {
+              Self._allCaseKeyPaths.makeIterator()
+            }
+          }
+
+          public static var allCasePaths: AllCasePaths {
+            AllCasePaths()
+          }
+
+          public typealias _$Root = Root
+        }
+
+        extension Action: CasePathable, CasePathIterable {
+        }
+        """#
+      }
+    }
+
+    func testParentRootMemberType() {
+      assertMacro {
+        """
+        struct Feature {
+          @CasePathable enum Action {
+            case root(Root.Action)
+          }
+        }
+        """
+      } expansion: {
+        #"""
+        struct Feature {
+          enum Action {
+            case root(Root.Action)
+
+            public struct AllCasePaths: CasePaths.CasePathReflectable, Swift.Sendable, Swift.Sequence {
+              public static func _case(for root: Action) -> CasePaths.PartialCaseKeyPath<Action> {
+                if case .root = root {
+                  return \.root
+                }
+                return \.never
+              }
+              public var root: CasePaths.AnyCasePath<Action, _$Root.Action> {
+                ._$embed(Action.root) {
+                  guard case let .root(v0) = $0 else {
+                    return nil
+                  }
+                  return v0
+                }
+              }
+              public static var _allCaseKeyPaths: [CasePaths.PartialCaseKeyPath<Action>] {
+                var allCasePaths: [CasePaths.PartialCaseKeyPath<Action>] = []
+                allCasePaths.append(\.root)
+                return allCasePaths
+              }
+              @available(*, deprecated, message: "Iterate over 'Array(Action.allCasePaths)' instead")
+              public func makeIterator() -> Swift.IndexingIterator<[CasePaths.PartialCaseKeyPath<Action>]> {
+                Self._allCaseKeyPaths.makeIterator()
+              }
+            }
+
+            public static var allCasePaths: AllCasePaths {
+              AllCasePaths()
+            }
+
+            public typealias _$Root = Root
+          }
+        }
+
+        extension Feature.Action: CasePathable, CasePathIterable {
+        }
+        """#
+      }
+    }
+
     func testAssociatedValueElementArray() {
       assertMacro {
         """
