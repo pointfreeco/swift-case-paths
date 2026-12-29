@@ -18,6 +18,22 @@ private enum EnumWithConditionalAvailability {
   case bar
 }
 
+@CasePathable
+private enum EnumWithRootGeneric<Root> {
+  case root(Root)
+}
+
+private struct ParentWithRoot {
+  enum Root {
+    enum Action {}
+  }
+
+  @CasePathable
+  enum Action {
+    case root(Root.Action)
+  }
+}
+
 private enum HandWrittenConformance {
   case foo(Int)
   case bar
